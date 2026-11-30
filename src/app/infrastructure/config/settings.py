@@ -14,7 +14,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    app_name: str = "fastapi-asopetrol-reference"
+    app_name: str = "energy-sector-reference-api"
     environment: str = Field(default="local")
     debug: bool = Field(default=False)
 

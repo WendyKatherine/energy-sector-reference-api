@@ -1,7 +1,7 @@
 [project]
-name = "fastapi-asopetrol-reference"
+name = "energy-sector-reference-api"
 version = "0.1.0"
-description = "Repository showcase ASOPETROL experience backend (Clean Architecture, FastAPI)"
+description = "Reference API for an energy-sector operator: members, events and capacity-bound registrations, built with FastAPI, SQLAlchemy and PostgreSQL"
 requires-python = ">=3.12"
 authors = [
     { name = "Wendy Katherine Gomez", email = "wendykatherinnegomezv@gmail.com" }

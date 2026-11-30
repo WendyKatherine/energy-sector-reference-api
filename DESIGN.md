@@ -1,4 +1,4 @@
-# DESIGN — fastapi-asopetrol-reference
+# DESIGN — energy-sector-reference-api
 
 Small, complete API deployable on AWS: **FastAPI + SQLAlchemy 2 + PostgreSQL**, tests, containers, infrastructure as code, a queue and cron. Original domain; no client code or data.
 

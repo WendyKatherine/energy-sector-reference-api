@@ -2,15 +2,15 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-fastapi-asopetrol-reference}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fastapi-asopetrol-reference}
-      POSTGRES_DB: ${POSTGRES_DB:-fastapi-asopetrol-reference}
+      POSTGRES_USER: ${POSTGRES_USER:-energy-sector-reference-api}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-energy-sector-reference-api}
+      POSTGRES_DB: ${POSTGRES_DB:-energy-sector-reference-api}
     ports:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fastapi-asopetrol-reference}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-energy-sector-reference-api}"]
       interval: 5s
       timeout: 3s
       retries: 5

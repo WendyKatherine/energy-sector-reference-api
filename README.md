@@ -1,6 +1,6 @@
-# fastapi-asopetrol-reference
+# energy-sector-reference-api
 
-A reference API that demonstrates backend work end to end: a separated domain, tests, containers, infrastructure as code and deployment on AWS.
+A reference API for an energy-sector operator, built to demonstrate backend work end to end: a separated domain, tests, containers, infrastructure as code and deployment on AWS.
 
 The domain is original (members, events, registrations): it contains no client code or data.
 

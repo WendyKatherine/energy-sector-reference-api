@@ -42,10 +42,10 @@ Medium. Going sync → async requires: swapping the driver, rewriting the sessio
 | Element | Current state |
 |---|---|
 | `pyproject.toml` | `sqlalchemy` and `psycopg` only; no `asyncpg`, no `sqlalchemy[asyncio]` |
-| `.env` / `DATABASE_URL` | `postgresql+psycopg://…@localhost:5433/asopetrol_dev` |
+| `.env` / `DATABASE_URL` | `postgresql+psycopg://…@localhost:5433/<application database>` — driver and port come from `DATABASE_URL`, never hardcoded |
 | Local infrastructure | PostgreSQL 17 in `docker-compose.yml`, port 5433 → 5432, named volume |
 | Tests | `pytest` with no async plugin; one test, no `await` |
-| Routes | `/healthz` declared with plain `def` |
+| Routes | `/healthz` is `async def` but performs no I/O: the keyword does not make persistence asynchronous |
 
 ## Alternatives rejected
 
