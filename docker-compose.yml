@@ -2,7 +2,7 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-energy-sector-reference-api}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-energy-sector-reference-api}
       POSTGRES_DB: ${POSTGRES_DB:-energy-sector-reference-api}
     ports:
