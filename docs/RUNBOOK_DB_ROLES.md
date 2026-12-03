@@ -56,13 +56,32 @@ CREATE ROLE migrator LOGIN PASSWORD '<from .env: MIGRATOR_PASSWORD>';
 
 -- the application: no schema privileges at all
 CREATE ROLE energy_app LOGIN PASSWORD '<from .env: APP_PASSWORD>';
+```
 
-CREATE DATABASE energy_dev  OWNER migrator;
+**The application database already exists.** `POSTGRES_DB` created it during initialisation, owned by the superuser. Creating it again fails with `already exists`, so the owner is changed instead:
+
+```sql
+ALTER DATABASE energy_dev OWNER TO migrator;
+```
+
+Why this matters: since PostgreSQL 15 the `public` schema is owned by `pg_database_owner`, which resolves to **the database owner**. Changing the database owner therefore hands the schema to `migrator`, and that is what allows it to create tables and to set default privileges for future ones.
+
+The test database does not exist yet, so it is created with the right owner from the start:
+
+```sql
 CREATE DATABASE energy_test OWNER migrator;
 ```
 
-**Why `OWNER migrator`:** the role that owns the database is the role that can create objects in it. If `energy_app` owned it, the separation would be worthless.
+Verify:
 
+```sql
+\du
+\l energy_dev
+```
+
+`energy_dev` must show `migrator` as owner. If it still says `postgres`, the `ALTER DATABASE` did not run in the right database — it must be executed while connected to `postgres`, not to `energy_dev`.
+
+## 2. Privileges (run inside each database)
 ## 2. Privileges (run inside each database)
 
 ```bash
